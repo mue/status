@@ -1,7 +1,7 @@
-/* 
+/*
 MIT License
 
-Copyright (c) 2022-2025 The Mue Authors
+Copyright (c) 2022-2026 The Mue Authors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -22,44 +22,503 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap');
+/*
+  Mue status theme, based on muetab.com (github.com/mue/website).
+  Upptime loads global.css after this file, so rules that fight it are
+  scoped under #sapper to win on specificity.
+*/
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lexend+Deca:wght@400;500;600;700&display=swap');
+
+/* muetab.com tokens (light) */
 :root {
-    --body-background-color: oklch(14.5% 0 0);
-    --body-text-color: #fff;
+    color-scheme: light dark;
 
-    --nav-background-color: #0a0a0b;
-    --nav-border-bottom-color: #3a3a3a;
-    --nav-current-border-bottom-color: #000000;
+    --mue-orange: #ff5c25;
+    --mue-pink: #ff456e;
+    --mue-gradient: linear-gradient(135deg, var(--mue-orange), var(--mue-pink));
 
-    --card-background-color: #0b0b0b;
-    --card-border-color: #161617;
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(0.985 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --border: oklch(0.922 0 0);
+    --nav-surface: oklch(1 0 0 / 60%);
+    --nav-border: oklch(0.145 0 0 / 20%);
 
-    --down-background-color: #ffd0d2;
-    --down-border-left-color: #ff6467;
+    --up: oklch(0.65 0.17 155);
+    --degraded: oklch(0.75 0.16 75);
+    --down: oklch(0.6 0.22 25);
+    --down-surface: oklch(0.6 0.22 25 / 8%);
 
-    --degraded-border-left-color: #ffb900;
-    --up-border-left-color: #00d492;
+    --radius: 0.625rem;
+}
 
-    --tag-up-background-color: #00d492;
-    --tag-down-background-color: #ff6467;
-    --tag-degraded-background-color: #ffb900;
+/* muetab.com tokens (dark) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: oklch(0.145 0 0);
+        --foreground: oklch(0.985 0 0);
+        --card: oklch(0.205 0 0);
+        --muted: oklch(0.269 0 0);
+        --muted-foreground: oklch(0.708 0 0);
+        --border: oklch(1 0 0 / 10%);
+        --nav-surface: oklch(0.145 0 0 / 60%);
+        --nav-border: oklch(0.985 0 0 / 20%);
+
+        --up: oklch(0.72 0.16 160);
+        --degraded: oklch(0.8 0.16 80);
+        --down: oklch(0.7 0.19 22);
+        --down-surface: oklch(0.7 0.19 22 / 12%);
+    }
+}
+
+/* Upptime theme variables, mapped onto the tokens above */
+:root {
+    --body-background-color: var(--background);
+    --body-text-color: var(--foreground);
+
+    --nav-background-color: var(--nav-surface);
+    --nav-border-bottom-color: var(--nav-border);
+    --nav-current-border-bottom-color: transparent;
+
+    --card-background-color: var(--card);
+    --card-border-color: var(--border);
+
+    --down-background-color: var(--down-surface);
+    --down-border-left-color: var(--down);
+    --degraded-border-left-color: var(--degraded);
+    --up-border-left-color: var(--up);
+
+    --tag-up-background-color: var(--up);
+    --tag-down-background-color: var(--down);
+    --tag-degraded-background-color: var(--degraded);
     --tag-color: #ffffff;
 
-    --change-background-color: #ffb900;
+    --change-background-color: #ff5c2533;
 
-    --error-button-background-color: #050813;
-    --error-button-border-color: #050813;
+    --code-color: var(--mue-orange);
+    --code-background-color: var(--muted);
+
+    --error-button-background-color: var(--mue-orange);
+    --error-button-border-color: var(--mue-orange);
     --error-button-color: #ffffff;
 
-    --submit-button-background-color: #050813;
-    --submit-button-border-color: #050813;
+    --submit-button-background-color: var(--mue-orange);
+    --submit-button-border-color: var(--mue-orange);
     --submit-button-color: #ffffff;
 
     --graph-opacity: 1;
     --graph-filter: none;
 }
 
-* {
-    font-family: 'Lexend Deca', sans-serif !important;
+/* Base */
+body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background-image: radial-gradient(
+        60rem 30rem at 50% -10rem,
+        #ff5c251f,
+        transparent 70%
+    );
+    background-repeat: no-repeat;
+}
+
+h1, h2, h3, h4, h5, h6, b, strong,
+#sapper nav, #sapper .logo, #sapper .tag, #sapper label {
+    font-family: 'Lexend Deca', sans-serif;
+}
+
+#sapper h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+}
+
+#sapper h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+#sapper h3 {
+    opacity: 1;
+    margin-top: 1.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mue-orange);
+}
+
+#sapper h4 {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+#sapper p,
+#sapper .lead {
+    color: var(--muted-foreground);
+}
+
+#sapper main a {
+    color: var(--mue-orange);
+    text-underline-offset: 4px;
+}
+
+#sapper main a:hover {
+    text-decoration: underline;
+}
+
+::selection {
+    background: #ff5c254d;
+}
+
+/* Navbar: floating, blurred and rounded like muetab.com */
+#sapper > nav {
+    position: sticky;
+    top: 1rem;
+    z-index: 10;
+    max-width: 800px;
+    margin: 1rem auto 3rem;
+    padding: 0.5rem 1.25rem;
+    box-sizing: border-box;
+    font-weight: 400;
+    border: 1px solid var(--nav-border);
+    border-radius: 0.75rem;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+@media (max-width: 832px) {
+    #sapper > nav {
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+}
+
+#sapper > nav .container {
+    padding: 0;
+}
+
+#sapper > nav .logo {
+    padding: 0;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+#sapper > nav .logo img {
+    height: 2.25rem;
+    border-radius: 0.5rem;
+}
+
+#sapper > nav ul {
+    gap: 0.25rem;
+}
+
+#sapper > nav ul a {
+    padding: 0.5rem 0.9rem;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--muted-foreground);
+    transition: color 150ms, background-color 150ms;
+}
+
+#sapper > nav ul a:hover {
+    color: var(--foreground);
+    background: var(--muted);
+}
+
+#sapper > nav [aria-current] {
+    border-bottom: 0;
+    color: var(--foreground);
+    background: var(--muted);
+}
+
+/* Header */
+#sapper main > header {
+    margin-bottom: 2.5rem;
+}
+
+/* Cards, styled after the muetab.com stat and blog cards */
+#sapper article {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--card-border-color);
+    border-radius: 1rem;
+    color: var(--foreground);
+    box-shadow: 0 18px 60px -45px rgb(12 14 40 / 0.65);
+    transition: border-color 200ms, transform 200ms, box-shadow 200ms;
+}
+
+#sapper article + article {
+    margin-top: 0.75rem;
+}
+
+/* Status is shown with a dot instead of a coloured side border */
+#sapper article.up,
+#sapper article.down,
+#sapper article.degraded {
+    border-left: 1px solid var(--card-border-color) !important;
+}
+
+#sapper article.link:hover {
+    border-color: #ff5c2580 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 35px 90px -45px rgb(12 12 40 / 0.9);
+}
+
+#sapper article.down-active {
+    background: var(--down-background-color);
+    border-color: var(--down) !important;
+}
+
+#sapper article > div {
+    color: var(--muted-foreground);
+    font-size: 0.9rem;
+}
+
+#sapper article h4 a {
+    color: var(--foreground);
+    text-decoration: none;
+}
+
+/* "All systems operational" banner */
+#sapper main > article.up {
+    /* the spaces after the hidden emoji add roughly 0.9rem of their own */
+    padding-left: 2.4rem;
+    background: linear-gradient(135deg, #ff5c2514, #ff456e0f), var(--card);
+    font-family: 'Lexend Deca', sans-serif;
+    font-weight: 500;
+}
+
+/* Hide Upptime's hard-coded emoji and the spacing after it */
+#sapper main > article.up::first-letter {
+    font-size: 0;
+    letter-spacing: -1ch;
+}
+
+/* Lucide icon in its place (lucide.dev, ISC licence) */
+#sapper main > article.up::before {
+    content: "";
+    position: absolute;
+    left: 1.25rem;
+    top: 50%;
+    width: 1.35rem;
+    height: 1.35rem;
+    transform: translateY(-50%);
+    background: var(--up);
+    -webkit-mask: url('https://cdn.jsdelivr.net/npm/lucide-static@1.94.0/icons/circle-check.svg') center / contain no-repeat;
+    mask: url('https://cdn.jsdelivr.net/npm/lucide-static@1.94.0/icons/circle-check.svg') center / contain no-repeat;
+}
+
+/* Live status cards */
+#sapper .live-status {
+    margin-top: 1.25rem;
+}
+
+#sapper .live-status .icon {
+    display: none;
+}
+
+#sapper .live-status article {
+    display: grid;
+    grid-template-columns: max-content max-content 1fr;
+    column-gap: 2.5rem;
+    row-gap: 0.75rem;
+    background-image: linear-gradient(to right, var(--card) 70%, transparent 95%), var(--background);
+}
+
+#sapper .live-status article h4 {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+#sapper .live-status article h4::before {
+    content: "";
+    width: 0.55rem;
+    height: 0.55rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: var(--up);
+    box-shadow: 0 0 0 4px color-mix(in oklch, var(--up) 20%, transparent);
+}
+
+#sapper .live-status article.degraded h4::before {
+    background: var(--degraded);
+    box-shadow: 0 0 0 4px color-mix(in oklch, var(--degraded) 20%, transparent);
+}
+
+#sapper .live-status article.down h4::before {
+    background: var(--down);
+    box-shadow: 0 0 0 4px color-mix(in oklch, var(--down) 20%, transparent);
+}
+
+/* Uptime and response time as stat figures: small label, big value */
+#sapper .live-status article > div {
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+}
+
+#sapper .live-status .data {
+    display: block;
+    margin-top: 0.15rem;
+    padding: 0;
+    font-family: 'Lexend Deca', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+/* History page (/history/<site>) */
+#sapper main > section > h1 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+#sapper main > section > h1 a {
+    color: var(--foreground);
+}
+
+#sapper main > section > h1 a:hover {
+    text-decoration: none;
+}
+
+#sapper main > section > h1 .tag {
+    margin: 0;
+    font-size: 0.75rem;
+}
+
+/* Uptime and average response as one stat card */
+#sapper main > section > dl {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    column-gap: 1.5rem;
+    margin: 0 0 1.5rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--card-border-color);
+    border-radius: 1rem;
+    box-shadow: 0 18px 60px -45px rgb(12 14 40 / 0.65);
+}
+
+#sapper main > section > dl dt {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--muted-foreground);
+}
+
+#sapper main > section > dl dd {
+    margin: 0.15rem 0 0;
+    font-family: 'Lexend Deca', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+/* Response time chart in a card */
+#sapper main > section:has(canvas) {
+    padding: 1.25rem 1.5rem 1rem;
+    background: var(--card);
+    border: 1px solid var(--card-border-color);
+    border-radius: 1rem;
+    box-shadow: 0 18px 60px -45px rgb(12 14 40 / 0.65);
+}
+
+#sapper main > section:has(canvas) h2 {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+}
+
+#sapper main > section:has(canvas) canvas {
+    max-width: 100%;
+}
+
+/* Uptime / response time highlight */
+#sapper .data {
+    font-weight: 600;
+    color: var(--foreground);
+}
+
+/* Range picker (24h / 7d / ...) as a segmented control */
+#sapper form.r {
+    padding: 0.25rem;
+    gap: 0.25rem;
+    background: var(--muted);
+    border-radius: 0.625rem;
+}
+
+#sapper .r label {
+    display: block;
+    margin: 0;
+    padding: 0.3rem 0.75rem;
+    border-radius: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    transition: color 150ms, background-color 150ms;
+}
+
+#sapper .r label:hover {
+    color: var(--foreground);
+}
+
+#sapper .r input:checked + label {
+    font-weight: 500;
+    color: #ffffff;
+    background: var(--mue-gradient);
+}
+
+/* Tags */
+#sapper .tag {
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* Buttons */
+#sapper .submit-button,
+#sapper a.error-button {
+    border-radius: 0.5rem;
+    background: var(--mue-gradient);
+    border-color: transparent;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+/* Code */
+#sapper code {
+    padding: 0.15rem 0.4rem;
+    border-radius: 0.3rem;
+    font-size: 0.875em;
+    font-weight: 600;
+}
+
+/* Loading spinner in brand colour */
+#sapper .loading svg {
+    stroke: var(--mue-orange);
+}
+
+/* Footer */
+#sapper footer {
+    opacity: 1;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+}
+
+#sapper footer a {
+    color: var(--foreground);
 }
