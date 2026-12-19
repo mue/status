@@ -28,7 +28,7 @@ SOFTWARE.
   scoped under #sapper to win on specificity.
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lexend+Deca:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap');
 
 /* muetab.com tokens (light) */
 :root {
@@ -115,7 +115,7 @@ SOFTWARE.
 
 /* Base */
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Lexend', sans-serif;
     -webkit-font-smoothing: antialiased;
     background-image: radial-gradient(
         60rem 30rem at 50% -10rem,
@@ -125,9 +125,17 @@ body {
     background-repeat: no-repeat;
 }
 
+#sapper code,
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
 h1, h2, h3, h4, h5, h6, b, strong,
 #sapper nav, #sapper .logo, #sapper .tag, #sapper label {
-    font-family: 'Lexend Deca', sans-serif;
+    font-family: 'Lexend', sans-serif;
 }
 
 #sapper h1 {
@@ -290,7 +298,7 @@ h1, h2, h3, h4, h5, h6, b, strong,
     /* the spaces after the hidden emoji add roughly 0.9rem of their own */
     padding-left: 2.4rem;
     background: linear-gradient(135deg, #ff5c2514, #ff456e0f), var(--card);
-    font-family: 'Lexend Deca', sans-serif;
+    font-family: 'Lexend', sans-serif;
     font-weight: 500;
 }
 
@@ -370,7 +378,7 @@ h1, h2, h3, h4, h5, h6, b, strong,
     display: block;
     margin-top: 0.15rem;
     padding: 0;
-    font-family: 'Lexend Deca', sans-serif;
+    font-family: 'Lexend', sans-serif;
     font-size: 1.5rem;
     letter-spacing: -0.02em;
 }
@@ -412,7 +420,7 @@ h1, h2, h3, h4, h5, h6, b, strong,
 }
 
 #sapper main > section > dl dt {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Lexend', sans-serif;
     font-size: 0.75rem;
     font-weight: 400;
     letter-spacing: 0.02em;
@@ -421,7 +429,7 @@ h1, h2, h3, h4, h5, h6, b, strong,
 
 #sapper main > section > dl dd {
     margin: 0.15rem 0 0;
-    font-family: 'Lexend Deca', sans-serif;
+    font-family: 'Lexend', sans-serif;
     font-size: 1.75rem;
     font-weight: 600;
     letter-spacing: -0.02em;
