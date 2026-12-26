@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://status.muetab.com">Status page</a> ·
-  <a href="https://github.com/mue/status/issues">Incidents</a> ·
+  <a href="https://github.com/mue/status/commits/HEAD/history">History</a> ·
   <a href="https://discord.gg/zv8C9F8">Discord</a>
 </p>
 
@@ -30,7 +30,7 @@ It checks the website, API, marketplace, demo and photo CDN, and keeps a public 
 
 ## How it works
 
-[Upptime](https://upptime.js.org) runs all of this on GitHub: [Actions](https://github.com/mue/status/actions) check each site, [Issues](https://github.com/mue/status/issues) are the incident reports, and [Pages](https://status.muetab.com) serves the status page. The sites are listed in [`.upptimerc.yml`](.upptimerc.yml).
+[Upptime](https://upptime.js.org) runs all of this on GitHub: [Actions](https://github.com/mue/status/actions) check each site and record the results in [`history`](history), and [Pages](https://status.muetab.com) serves the status page. The sites are listed in [`.upptimerc.yml`](.upptimerc.yml).
 
 [![Uptime CI](https://github.com/mue/status/workflows/Uptime%20CI/badge.svg)](https://github.com/mue/status/actions/workflows/uptime.yml)
 [![Response Time CI](https://github.com/mue/status/workflows/Response%20Time%20CI/badge.svg)](https://github.com/mue/status/actions/workflows/response-time.yml)
